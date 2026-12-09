@@ -1,0 +1,11 @@
+VCD info: dumpfile build/crc_datapath.vcd opened for output.
+PASS: Payload=a5 Mask=000000 RX=a504bf Error=0
+PASS: Payload=a5 Mask=010000 RX=a404bf Error=1
+PASS: Payload=a5 Mask=000001 RX=a504be Error=1
+PASS: Payload=a5 Mask=010001 RX=a404be Error=1
+PASS: Payload=a5 Mask=00ffff RX=a5fb40 Error=1
+PASS: Payload=a5 Mask=011021 RX=a4149e Error=0
+PASS: Payload=00 Mask=000000 RX=00e1f0 Error=0
+PASS: Payload=ff Mask=000000 RX=ffff00 Error=0
+PASS: All datapath unit tests
+tb/tb_crc_datapath.sv:191: $finish called at 15400000 (1ps)

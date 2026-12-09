@@ -1,0 +1,39 @@
+[*]
+[*] GTKWave Analyzer v3.3.121 (w)1999-2024 BSI
+[*] Wed Dec  9 16:55:54 2026
+[*]
+[dumpfile] "/home/cookieez/ic-design/crc16-core/build/crc_datapath.vcd"
+[dumpfile_mtime] "Wed Dec  9 16:44:24 2026"
+[dumpfile_size] 26018
+[savefile] "/home/cookieez/ic-design/crc16-core/tb/crc_datapath.gtkw"
+[timestart] 0
+[size] 2560 1553
+[pos] -27 -24
+*-20.522398 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_crc_datapath.
+[treeopen] tb_crc_datapath.dut.
+[sst_width] 297
+[signals_width] 190
+[sst_expanded] 1
+[sst_vpaned_height] 489
+@28
+tb_crc_datapath.dut.clk
+tb_crc_datapath.dut.rst
+tb_crc_datapath.dut.load_inputs
+tb_crc_datapath.dut.inject
+tb_crc_datapath.dut.crc_init
+tb_crc_datapath.dut.crc_enable
+tb_crc_datapath.dut.bit_index[2:0]
+@22
+tb_crc_datapath.dut.data_in[7:0]
+tb_crc_datapath.dut.error_mask[23:0]
+tb_crc_datapath.dut.payload_reg[7:0]
+tb_crc_datapath.dut.mask_reg[23:0]
+tb_crc_datapath.dut.crc_value[15:0]
+tb_crc_datapath.dut.tx_frame[23:0]
+tb_crc_datapath.dut.injected_frame[23:0]
+tb_crc_datapath.dut.received_crc[15:0]
+@29
+tb_crc_datapath.dut.crc_mismatch
+[pattern_trace] 1
+[pattern_trace] 0
