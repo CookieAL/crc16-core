@@ -1,0 +1,46 @@
+VCD info: dumpfile build/crc_core_control.vcd opened for output.
+CRC-16 CONTROLLER VERIFICATION
+--------------------------------
+PASS: Initial reset
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Transaction Mask=010000 Stress=1 Error=1
+PASS: Transaction Mask=000000 Stress=1 Error=0
+PASS: Busy request protection
+PASS: Input latching protection
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from IDLE
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from IDLE
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from GENERATE
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from GENERATE
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from INJECT
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from INJECT
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from VERIFY
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from VERIFY
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from COMPARE
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from COMPARE
+PASS: Transaction Mask=010000 Stress=0 Error=1
+PASS: Reset from DONE
+PASS: Transaction Mask=000000 Stress=0 Error=0
+PASS: Recovery after reset from DONE
+
+FSM COVERAGE SUMMARY
+--------------------------------
+States covered      : 6/6
+Normal transitions  : 9/9
+Reset transitions   : 6/6
+State coverage      : 100%
+Transition coverage : 100%
+Reset coverage      : 100%
+--------------------------------
+PASS: All controller verification tests
+tb/tb_crc_core_control.sv:465: $finish called at 43951000 (1ps)

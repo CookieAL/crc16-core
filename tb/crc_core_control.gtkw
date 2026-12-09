@@ -1,0 +1,41 @@
+[*]
+[*] GTKWave Analyzer v3.3.121 (w)1999-2024 BSI
+[*] Wed Dec  9 17:29:05 2026
+[*]
+[dumpfile] "/home/cookieez/ic-design/crc16-core/build/crc_core_control.vcd"
+[dumpfile_mtime] "Wed Dec  9 17:26:43 2026"
+[dumpfile_size] 70793
+[savefile] "/home/cookieez/ic-design/crc16-core/tb/crc_core_control.gtkw"
+[timestart] 0
+[size] 2560 1553
+[pos] -27 -24
+*-22.012964 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_crc_core_control.
+[treeopen] tb_crc_core_control.dut.
+[sst_width] 297
+[signals_width] 158
+[sst_expanded] 1
+[sst_vpaned_height] 489
+@28
+tb_crc_core_control.clk
+tb_crc_core_control.rst
+tb_crc_core_control.start
+@22
+tb_crc_core_control.data_in[7:0]
+tb_crc_core_control.error_mask[23:0]
+@28
+tb_crc_core_control.busy
+tb_crc_core_control.done
+tb_crc_core_control.error
+tb_crc_core_control.dut.u_controller.state[2:0]
+tb_crc_core_control.dut.u_controller.bit_index[2:0]
+tb_crc_core_control.dut.load_inputs
+@22
+tb_crc_core_control.dut.u_datapath.payload_reg[7:0]
+tb_crc_core_control.dut.u_datapath.mask_reg[23:0]
+tb_crc_core_control.dut.u_datapath.crc_value[15:0]
+tb_crc_core_control.state_seen[5:0]
+@23
+tb_crc_core_control.reset_seen[5:0]
+[pattern_trace] 1
+[pattern_trace] 0
