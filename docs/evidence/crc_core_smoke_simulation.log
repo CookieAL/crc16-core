@@ -1,0 +1,12 @@
+VCD info: dumpfile build/crc_core_smoke.vcd opened for output.
+PASS: Core reset
+PASS: Payload=a5 Mask=000000 Error=0 Cycles=18
+PASS: Payload=a5 Mask=010000 Error=1 Cycles=18
+PASS: Payload=a5 Mask=000001 Error=1 Cycles=18
+PASS: Payload=a5 Mask=010001 Error=1 Cycles=18
+PASS: Payload=a5 Mask=00ffff Error=1 Cycles=18
+PASS: Payload=a5 Mask=011021 Error=0 Cycles=18
+PASS: Payload=00 Mask=000000 Error=0 Cycles=18
+PASS: Payload=ff Mask=000000 Error=0 Cycles=18
+PASS: All CRC core smoke tests
+tb/tb_crc_core_smoke.sv:181: $finish called at 16251000 (1ps)

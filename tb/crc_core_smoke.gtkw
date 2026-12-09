@@ -1,0 +1,46 @@
+[*]
+[*] GTKWave Analyzer v3.3.121 (w)1999-2024 BSI
+[*] Wed Dec  9 17:16:47 2026
+[*]
+[dumpfile] "/home/cookieez/ic-design/crc16-core/build/crc_core_smoke.vcd"
+[dumpfile_mtime] "Wed Dec  9 17:11:47 2026"
+[dumpfile_size] 27935
+[savefile] "/home/cookieez/ic-design/crc16-core/tb/crc_core_smoke.gtkw"
+[timestart] 1950000
+[size] 2560 1553
+[pos] -27 -24
+*-18.599997 2150000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_crc_core_smoke.
+[treeopen] tb_crc_core_smoke.dut.
+[treeopen] tb_crc_core_smoke.dut.u_datapath.
+[sst_width] 297
+[signals_width] 190
+[sst_expanded] 1
+[sst_vpaned_height] 489
+@28
+tb_crc_core_smoke.clk
+tb_crc_core_smoke.rst
+tb_crc_core_smoke.start
+@22
+tb_crc_core_smoke.data_in[7:0]
+tb_crc_core_smoke.error_mask[23:0]
+@28
+tb_crc_core_smoke.busy
+tb_crc_core_smoke.done
+tb_crc_core_smoke.error
+tb_crc_core_smoke.dut.u_controller.state[2:0]
+tb_crc_core_smoke.dut.u_controller.bit_index[2:0]
+tb_crc_core_smoke.dut.load_inputs
+tb_crc_core_smoke.dut.inject
+tb_crc_core_smoke.dut.crc_init
+tb_crc_core_smoke.dut.crc_enable
+tb_crc_core_smoke.dut.crc_mismatch
+@22
+tb_crc_core_smoke.dut.u_datapath.payload_reg[7:0]
+tb_crc_core_smoke.dut.u_datapath.crc_value[15:0]
+tb_crc_core_smoke.dut.u_datapath.received_crc[15:0]
+tb_crc_core_smoke.dut.u_datapath.tx_frame[23:0]
+@23
+tb_crc_core_smoke.dut.u_datapath.injected_frame[23:0]
+[pattern_trace] 1
+[pattern_trace] 0
