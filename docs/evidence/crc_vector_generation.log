@@ -1,0 +1,15 @@
+PASS: Golden model self-test
+
+CRC-16 TEST VECTOR GENERATION
+----------------------------------------------------------------
+Clean payload             Tests:   256 Detected:     0
+Single-bit error          Tests:  6144 Detected:  6144
+Double-bit error          Tests:   276 Detected:   276
+Contiguous burst error    Tests:   217 Detected:   217
+Undetectable error        Tests:   255 Detected:     0
+Randomized error          Tests:  1024 Detected:  1024
+----------------------------------------------------------------
+Total test vectors : 8172
+Random seed        : 2026
+Output file        : /home/cookieez/ic-design/crc16-core/build/crc_vectors.txt
+PASS: Test vector generation

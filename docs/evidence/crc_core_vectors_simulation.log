@@ -1,0 +1,24 @@
+CRC-16 COMPREHENSIVE VERIFICATION
+--------------------------------
+Progress: 1000 vectors passed
+Progress: 2000 vectors passed
+Progress: 3000 vectors passed
+Progress: 4000 vectors passed
+Progress: 5000 vectors passed
+Progress: 6000 vectors passed
+Progress: 7000 vectors passed
+Progress: 8000 vectors passed
+
+VERIFICATION SUMMARY
+--------------------------------
+Clean payloads    : 256
+Single-bit errors : 6144
+Double-bit errors : 276
+Burst errors      : 217
+Undetectable      : 255
+Randomized errors : 1024
+--------------------------------
+Total passed      : 8172
+Total failed      : 0
+PASS: All comprehensive vector tests
+tb/tb_crc_core_vectors.sv:295: $finish called at 16344251000 (1ps)
