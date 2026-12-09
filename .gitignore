@@ -1,0 +1,28 @@
+# Temporary build outputs
+/build/
+/obj_dir/
+
+# Simulation outputs
+*.vcd
+*.fst
+*.vvp
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# LibreLane generated runs
+/librelane/runs/
+
+# FPGA generated files
+/fpga/db/
+/fpga/incremental_db/
+/fpga/output_files/
+/fpga/.Xil/
+
+# Temporary editor files
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db
