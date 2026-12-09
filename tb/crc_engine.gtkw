@@ -1,0 +1,30 @@
+[*]
+[*] GTKWave Analyzer v3.3.121 (w)1999-2024 BSI
+[*] Wed Dec  9 16:34:21 2026
+[*]
+[dumpfile] "/home/cookieez/ic-design/crc16-core/build/crc_engine.vcd"
+[dumpfile_mtime] "Wed Dec  9 16:24:06 2026"
+[dumpfile_size] 4662
+[savefile] "/home/cookieez/ic-design/crc16-core/tb/crc_engine.gtkw"
+[timestart] 0
+[size] 2560 1553
+[pos] -27 -24
+*-18.985086 329000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_crc_engine.
+[sst_width] 297
+[signals_width] 174
+[sst_expanded] 1
+[sst_vpaned_height] 489
+@28
+tb_crc_engine.dut.clk
+tb_crc_engine.dut.rst
+tb_crc_engine.dut.init
+tb_crc_engine.dut.enable
+tb_crc_engine.dut.data_bit
+tb_crc_engine.dut.feedback
+@22
+tb_crc_engine.dut.crc_out[15:0]
+@23
+tb_crc_engine.dut.crc_next[15:0]
+[pattern_trace] 1
+[pattern_trace] 0
