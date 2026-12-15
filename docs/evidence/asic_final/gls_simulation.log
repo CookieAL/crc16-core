@@ -1,0 +1,16 @@
+CRC-16 POST-ROUTE GATE-LEVEL TEST
+Progress: 1000/8172
+Progress: 2000/8172
+Progress: 3000/8172
+Progress: 4000/8172
+Progress: 5000/8172
+Progress: 6000/8172
+Progress: 7000/8172
+Progress: 8000/8172
+==============================
+Total vectors: 8172
+Passed:        8172
+Failed:        0
+GATE-LEVEL SIMULATION: PASS
+==============================
+tb/tb_crc_core_gls.sv:192: $finish called at 16344360000 (1ps)

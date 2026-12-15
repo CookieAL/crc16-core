@@ -1,0 +1,40 @@
+RUN: CRC_160_CTS10
+======================================================================================
+Pin                         Slew (ns)  Cell type
+--------------------------------------------------------------------------------------
+_447_/B                      0.890027  sky130_fd_sc_hd__nor2_2
+_448_/A2                     0.890027  sky130_fd_sc_hd__a211o_2
+_426_/A1                     0.890020  sky130_fd_sc_hd__a31o_2
+_445_/S                      0.890017  sky130_fd_sc_hd__mux2_1
+_442_/A1                     0.890015  sky130_fd_sc_hd__a31o_2
+_415_/S                      0.890014  sky130_fd_sc_hd__mux2_1
+_417_/S                      0.890012  sky130_fd_sc_hd__mux2_1
+_443_/S                      0.889978  sky130_fd_sc_hd__mux2_1
+_262_/D                      0.889919  sky130_fd_sc_hd__or4_2
+_296_/A2                     0.889916  sky130_fd_sc_hd__a21oi_2
+fanout63/X                   0.889916  sky130_fd_sc_hd__clkdlybuf4s50_1
+_312_/B1                     0.812162  sky130_fd_sc_hd__a21oi_2
+_300_/B                      0.812160  sky130_fd_sc_hd__nor2_2
+_321_/A2                     0.812153  sky130_fd_sc_hd__a22o_2
+_330_/B1                     0.812145  sky130_fd_sc_hd__a21oi_2
+_320_/B1                     0.812144  sky130_fd_sc_hd__a21oi_2
+_331_/A2                     0.812143  sky130_fd_sc_hd__a22o_2
+_305_/B1                     0.812143  sky130_fd_sc_hd__a21oi_2
+_306_/A2                     0.812142  sky130_fd_sc_hd__a22o_2
+_303_/A2                     0.812134  sky130_fd_sc_hd__o21a_2
+_302_/C                      0.812131  sky130_fd_sc_hd__or3_2
+fanout66/X                   0.812131  sky130_fd_sc_hd__clkdlybuf4s50_1
+======================================================================================
+VIOLATING PINS BY CELL TYPE
+   5  sky130_fd_sc_hd__a21oi_2
+   4  sky130_fd_sc_hd__mux2_1
+   3  sky130_fd_sc_hd__a22o_2
+   2  sky130_fd_sc_hd__nor2_2
+   2  sky130_fd_sc_hd__a31o_2
+   2  sky130_fd_sc_hd__clkdlybuf4s50_1
+   1  sky130_fd_sc_hd__a211o_2
+   1  sky130_fd_sc_hd__or4_2
+   1  sky130_fd_sc_hd__o21a_2
+   1  sky130_fd_sc_hd__or3_2
+
+Total violating pins: 22
