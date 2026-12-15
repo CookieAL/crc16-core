@@ -1,0 +1,213 @@
+# D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim
+# C:/altera_lite/25.1std/quartus/
+# work.tb_crc_fpga_top
+# [exec] file_copy
+# List Of Command Line Aliases
+# 
+# file_copy                                         -- Copy ROM/RAM files to simulation directory
+# 
+# dev_com                                           -- Compile device library files
+# 
+# com                                               -- Compile the design files in correct order
+# 
+# elab                                              -- Elaborate top level design
+# 
+# elab_debug                                        -- Elaborate the top level design with -voptargs=+acc option
+# 
+# ld                                                -- Compile all the design files and elaborate the top level design
+# 
+# ld_debug                                          -- Compile all the design files and elaborate the top level design with -voptargs=+acc
+# 
+# 
+# 
+# List Of Variables
+# 
+# TOP_LEVEL_NAME                                    -- Top level module name.
+#                                                      For most designs, this should be overridden
+#                                                      to enable the elab/elab_debug aliases.
+# 
+# SYSTEM_INSTANCE_NAME                              -- Instantiated system module name inside top level module.
+# 
+# QSYS_SIMDIR                                       -- Platform Designer base simulation directory.
+# 
+# QUARTUS_INSTALL_DIR                               -- Quartus installation directory.
+# 
+# USER_DEFINED_COMPILE_OPTIONS                      -- User-defined compile options, added to com/dev_com aliases.
+# 
+# USER_DEFINED_ELAB_OPTIONS                         -- User-defined elaboration options, added to elab/elab_debug aliases.
+# 
+# USER_DEFINED_VHDL_COMPILE_OPTIONS                 -- User-defined vhdl compile options, added to com/dev_com aliases.
+# 
+# USER_DEFINED_VERILOG_COMPILE_OPTIONS              -- User-defined verilog compile options, added to com/dev_com aliases.
+# [exec] dev_com
+# [exec] com
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:44 on Dec 15,2026
+# vlog -reportprogress 300 D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_pll
+# 
+# Top level modules:
+# 	crc_pll
+# End time: 20:59:44 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:44 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../../src/crc_engine.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_engine
+# 
+# Top level modules:
+# 	crc_engine
+# End time: 20:59:44 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:44 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../../src/crc_datapath.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_datapath
+# 
+# Top level modules:
+# 	crc_datapath
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:45 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../../src/crc_controller.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_controller
+# 
+# Top level modules:
+# 	crc_controller
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:45 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../../src/crc_core.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_core
+# 
+# Top level modules:
+# 	crc_core
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:45 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../rtl/crc_fpga_demo.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_fpga_demo
+# 
+# Top level modules:
+# 	crc_fpga_demo
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:45 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../rtl/crc_fpga_top.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module crc_fpga_top
+# 
+# Top level modules:
+# 	crc_fpga_top
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 20:59:45 on Dec 15,2026
+# vlog -reportprogress 300 -sv ../../tb/tb_crc_fpga_top.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module tb_crc_fpga_top
+# 
+# Top level modules:
+# 	tb_crc_fpga_top
+# End time: 20:59:45 on Dec 15,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# -onfinish stop
+# [exec] elab_debug
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -voptargs="+acc" -t ps -onfinish stop -L work -L work_lib -L altera_ver -L lpm_ver -L sgate_ver -L altera_mf_ver -L altera_lnsim_ver -L cyclonev_ver -L cyclonev_hssi_ver -L cyclonev_pcie_hip_ver work.tb_crc_fpga_top 
+# Start time: 20:59:45 on Dec 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2685) [TFMPC] - Too few port connections for 'crc_pll_altera_pll_altera_pll_i_639'.  Expected 26, found 5.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'zdbfbclk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'cascade_out'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'extclk_out'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'loaden'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'lvds_clk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'phout'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'clkbad'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'activeclk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'reconfig_from_pll'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'phase_done'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'fboutclk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'cclk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'adjpllin'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'extswitch'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'reconfig_to_pll'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'cntsel'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'scanclk'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'num_phase_shifts'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'updn'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'phase_en'.
+# ** Warning: D:/Projects/FPGA/ic-design/crc16-core/fpga/quartus/ip/crc_pll_sim/crc_pll.vo(46): (vopt-2718) [TFMPC] - Missing connection for port 'refclk1'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "crc_controller(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "dps_extra_kick(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=23.
+# Loading sv_std.std
+# Loading work.tb_crc_fpga_top(fast)
+# Loading work.crc_fpga_top(fast)
+# Loading work.crc_pll(fast)
+# Loading altera_lnsim_ver.altera_lnsim_functions(fast)
+# Loading altera_lnsim_ver.altera_pll(fast)
+# Loading altera_lnsim_ver.dps_extra_kick(fast)
+# Loading altera_lnsim_ver.dprio_init(fast)
+# Loading altera_lnsim_ver.altera_generic_pll_functions(fast)
+# Loading altera_lnsim_ver.generic_pll(fast)
+# Loading work.crc_fpga_demo(fast)
+# Loading work.crc_core(fast)
+# Loading work.crc_controller(fast)
+# Loading work.crc_datapath(fast)
+# Loading work.crc_engine(fast)
+# Info: =================================================
+# Info:           Generic PLL Summary
+# Info: =================================================
+# Time scale of (tb_crc_fpga_top.dut.u_pll.crc_pll_altera_pll_altera_pll_i_639.new_model.gpll.no_need_to_gen) is  1ps /  1ps
+# Info: hierarchical_name = tb_crc_fpga_top.dut.u_pll.crc_pll_altera_pll_altera_pll_i_639.new_model.gpll.no_need_to_gen
+# Info: reference_clock_frequency = 50.0 MHz
+# Info: output_clock_frequency = 10 MHZ
+# Info: phase_shift = 0 ps
+# Info: duty_cycle = 50
+# Info: sim_additional_refclk_cycles_to_lock = 0
+# Info: output_clock_high_period = 50000.000000
+# Info: output_clock_low_period = 50000.000000
+# CRC-16 COMPLETE FPGA SYSTEM TEST
+# PASS PLL acquired lock
+# PASS synchronized reset release
+# PASS PLL output period: 100.000 ns
+# PASS PLL output frequency: 10.000 MHz
+# PASS mode=0 payload=a5 mask=000000 error=0
+# PASS mode=1 payload=a5 mask=010000 error=1
+# PASS mode=2 payload=a5 mask=000001 error=1
+# PASS mode=3 payload=a5 mask=010001 error=1
+# PASS mode=4 payload=a5 mask=00ffff error=1
+# PASS mode=5 payload=a5 mask=011021 error=0
+# PASS physical reset and PLL relock
+# ==============================
+# Error modes passed: 6/6
+# FPGA TOP-LEVEL TEST: PASS
+# ==============================
+# ** Note: $finish    : ../../tb/tb_crc_fpga_top.sv(179)
+#    Time: 43840 ns  Iteration: 2  Instance: /tb_crc_fpga_top
+# Break in Module tb_crc_fpga_top at ../../tb/tb_crc_fpga_top.sv line 179
+# 0 ps
+# 46032 ns
+wave zoom full
+# {0 ps} {46032 ns}
+write format wave top_wave.do
+wave zoom range 2400ns 3000ns
+# {2400 ns} {3 us}
+wave zoom range 2400ns 3000ns
+# {2400 ns} {3 us}
+wave zoom range 39000ns 43840ns
+# {39 us} {43840 ns}

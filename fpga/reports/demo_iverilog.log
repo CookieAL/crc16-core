@@ -1,0 +1,17 @@
+CRC-16 FPGA DEMONSTRATION TEST
+PASS mode=0 payload=a5 mask=000000 error=0
+PASS mode=1 payload=a5 mask=010000 error=1
+PASS mode=2 payload=a5 mask=000001 error=1
+PASS mode=3 payload=a5 mask=010001 error=1
+PASS mode=4 payload=a5 mask=00ffff error=1
+PASS mode=5 payload=a5 mask=011021 error=0
+PASS mode wraparound
+PASS debounce rejection
+PASS held Start protection
+PASS final reset
+==============================
+Error modes passed: 6/6
+Transactions:       7
+FPGA DEMO TEST: PASS
+==============================
+tb/tb_crc_fpga_demo.sv:188: $finish called at 56100000 (1ps)

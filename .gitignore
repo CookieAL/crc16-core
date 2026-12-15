@@ -26,3 +26,32 @@ __pycache__/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Quartus generated files
+/fpga/quartus/db/
+/fpga/quartus/incremental_db/
+/fpga/quartus/output_files/
+/fpga/quartus/simulation/
+*.qws
+
+# Questa generated files
+/fpga/questa/work/
+*.wlf
+*.mpf
+*.cr.mti
+
+# Standalone Quartus benchmark generated files
+/fpga/benchmark/db/
+/fpga/benchmark/incremental_db/
+/fpga/benchmark/output_files/
+/fpga/benchmark/simulation/
+
+# Generated Questa libraries and local configuration
+/fpga/questa/libraries/
+/fpga/questa/modelsim.ini
+
+# Quartus diagnostic dumps
+c5_pin_model_dump.txt
+
+# Retain only the final board programming file in Git
+/fpga/reports/baseline/*.sof

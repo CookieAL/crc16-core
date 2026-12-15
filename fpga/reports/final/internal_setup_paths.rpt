@@ -1,0 +1,561 @@
+----------------
+; Command Info ;
+----------------
+Report Timing: Found 5 setup paths (0 violated).  Worst case slack is 95.767 
+
+Tcl Command:
+    report_timing -setup -file ../reports/final/internal_setup_paths.rpt -from [all_registers] -to [all_registers] -npaths 5 -detail full_path
+
+Options:
+    -from [all_registers] 
+    -to [all_registers] 
+    -setup 
+    -npaths 5 
+    -detail full_path 
+    -file {../reports/final/internal_setup_paths.rpt} 
+
+Delay Model:
+    Slow 1100mV 85C Model
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Summary of Paths                                                                                                                                                                                                                                                                                                      ;
++--------+------------------------------------------------------+------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------+------------+------------+
+; Slack  ; From Node                                            ; To Node                                              ; Launch Clock                                                              ; Latch Clock                                                               ; Relationship ; Clock Skew ; Data Delay ;
++--------+------------------------------------------------------+------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------+------------+------------+
+; 95.767 ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE ; crc_fpga_demo:u_demo|debounce_count[1][10]           ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 100.000      ; -0.075     ; 4.078      ;
+; 95.769 ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE ; crc_fpga_demo:u_demo|debounce_count[1][3]~DUPLICATE  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 100.000      ; -0.076     ; 4.075      ;
+; 95.769 ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE ; crc_fpga_demo:u_demo|debounce_count[1][11]~DUPLICATE ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 100.000      ; -0.076     ; 4.075      ;
+; 95.772 ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE ; crc_fpga_demo:u_demo|debounce_count[1][3]            ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 100.000      ; -0.070     ; 4.078      ;
+; 95.772 ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE ; crc_fpga_demo:u_demo|debounce_count[1][11]           ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 100.000      ; -0.070     ; 4.078      ;
++--------+------------------------------------------------------+------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------------+--------------+------------+------------+
+
+Path #1: Setup slack is 95.767 
+===============================================================================
++------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                   ;
++--------------------+---------------------------------------------------------------------------+
+; Property           ; Value                                                                     ;
++--------------------+---------------------------------------------------------------------------+
+; From Node          ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                      ;
+; To Node            ; crc_fpga_demo:u_demo|debounce_count[1][10]                                ;
+; Launch Clock       ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 11.563                                                                    ;
+; Data Required Time ; 107.330                                                                   ;
+; Slack              ; 95.767                                                                    ;
++--------------------+---------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Property               ; Value   ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 100.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -0.075  ;       ;             ;            ;        ;        ;
+; Data Delay             ; 4.078   ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;         ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;         ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 4.083       ; 55         ; 0.000  ; 2.017  ;
+;    Cell                ;         ; 6     ; 3.402       ; 45         ; 0.155  ; 1.571  ;
+;   Data                 ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 3     ; 2.477       ; 61         ; 0.641  ; 0.939  ;
+;    Cell                ;         ; 4     ; 1.601       ; 39         ; 0.000  ; 0.721  ;
+;    uTco                ;         ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 3.465       ; 54         ; 0.000  ; 1.656  ;
+;    Cell                ;         ; 5     ; 2.906       ; 46         ; 0.247  ; 1.322  ;
+;    PLL Compensation    ;         ; 1     ; -0.139      ; 0          ; -0.139 ; -0.139 ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                  ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                           ; launch edge time                                                             ;
+; 7.485    ; 7.485   ;    ;      ;        ;                           ; clock path                                                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                           ; source latency                                                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   0.661  ;   0.661 ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   1.756  ;   1.095 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.046  ;   0.290 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.046  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.201  ;   0.155 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.201  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.772  ;   1.571 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.743  ;   0.971 ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.011  ;   0.268 ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.028  ;   2.017 ; RR ; IC   ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|clk                                   ;
+;   7.485  ;   0.457 ; RR ; CELL ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+; 11.563   ; 4.078   ;    ;      ;        ;                           ; data path                                                                    ;
+;   7.485  ;   0.000 ;    ; uTco ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+;   7.485  ;   0.000 ; FF ; CELL ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|q                                     ;
+;   8.126  ;   0.641 ; FF ; IC   ; 1      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|datac                                                        ;
+;   8.566  ;   0.440 ; FF ; CELL ; 2      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|combout                                                      ;
+;   9.505  ;   0.939 ; FF ; IC   ; 1      ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|datac                                          ;
+;   9.945  ;   0.440 ; FF ; CELL ; 20     ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|combout                                        ;
+;   10.842 ;   0.897 ; FF ; IC   ; 1      ; FF_X77_Y6_N32             ; u_demo|debounce_count[1][10]|sclr                                            ;
+;   11.563 ;   0.721 ; FR ; CELL ; 1      ; FF_X77_Y6_N32             ; crc_fpga_demo:u_demo|debounce_count[1][10]                                   ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total     ; Incr     ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 100.000   ; 100.000  ;    ;      ;        ;                           ; latch edge time                                                              ;
+; 107.410   ; 7.410    ;    ;      ;        ;                           ; clock path                                                                   ;
+;   100.000 ;   0.000  ;    ;      ;        ;                           ; source latency                                                               ;
+;   100.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   100.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   100.661 ;   0.661  ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   101.632 ;   0.971  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   101.901 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   101.901 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   101.762 ;   -0.139 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   101.762 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   103.084 ;   1.322  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   103.922 ;   0.838  ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   104.169 ;   0.247  ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   105.825 ;   1.656  ; RR ; IC   ; 1      ; FF_X77_Y6_N32             ; u_demo|debounce_count[1][10]|clk                                             ;
+;   106.232 ;   0.407  ; RR ; CELL ; 1      ; FF_X77_Y6_N32             ; crc_fpga_demo:u_demo|debounce_count[1][10]                                   ;
+;   107.410 ;   1.178  ;    ;      ;        ;                           ; clock pessimism removed                                                      ;
+; 107.330   ; -0.080   ;    ;      ;        ;                           ; clock uncertainty                                                            ;
+; 107.330   ; 0.000    ;    ; uTsu ; 1      ; FF_X77_Y6_N32             ; crc_fpga_demo:u_demo|debounce_count[1][10]                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #2: Setup slack is 95.769 
+===============================================================================
++------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                   ;
++--------------------+---------------------------------------------------------------------------+
+; Property           ; Value                                                                     ;
++--------------------+---------------------------------------------------------------------------+
+; From Node          ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                      ;
+; To Node            ; crc_fpga_demo:u_demo|debounce_count[1][3]~DUPLICATE                       ;
+; Launch Clock       ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 11.560                                                                    ;
+; Data Required Time ; 107.329                                                                   ;
+; Slack              ; 95.769                                                                    ;
++--------------------+---------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Property               ; Value   ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 100.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -0.076  ;       ;             ;            ;        ;        ;
+; Data Delay             ; 4.075   ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;         ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;         ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 4.083       ; 55         ; 0.000  ; 2.017  ;
+;    Cell                ;         ; 6     ; 3.402       ; 45         ; 0.155  ; 1.571  ;
+;   Data                 ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 3     ; 2.477       ; 61         ; 0.641  ; 0.939  ;
+;    Cell                ;         ; 4     ; 1.598       ; 39         ; 0.000  ; 0.718  ;
+;    uTco                ;         ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 3.465       ; 54         ; 0.000  ; 1.656  ;
+;    Cell                ;         ; 5     ; 2.905       ; 46         ; 0.247  ; 1.322  ;
+;    PLL Compensation    ;         ; 1     ; -0.139      ; 0          ; -0.139 ; -0.139 ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                  ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                           ; launch edge time                                                             ;
+; 7.485    ; 7.485   ;    ;      ;        ;                           ; clock path                                                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                           ; source latency                                                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   0.661  ;   0.661 ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   1.756  ;   1.095 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.046  ;   0.290 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.046  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.201  ;   0.155 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.201  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.772  ;   1.571 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.743  ;   0.971 ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.011  ;   0.268 ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.028  ;   2.017 ; RR ; IC   ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|clk                                   ;
+;   7.485  ;   0.457 ; RR ; CELL ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+; 11.560   ; 4.075   ;    ;      ;        ;                           ; data path                                                                    ;
+;   7.485  ;   0.000 ;    ; uTco ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+;   7.485  ;   0.000 ; FF ; CELL ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|q                                     ;
+;   8.126  ;   0.641 ; FF ; IC   ; 1      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|datac                                                        ;
+;   8.566  ;   0.440 ; FF ; CELL ; 2      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|combout                                                      ;
+;   9.505  ;   0.939 ; FF ; IC   ; 1      ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|datac                                          ;
+;   9.945  ;   0.440 ; FF ; CELL ; 20     ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|combout                                        ;
+;   10.842 ;   0.897 ; FF ; IC   ; 1      ; FF_X77_Y6_N10             ; u_demo|debounce_count[1][3]~DUPLICATE|sclr                                   ;
+;   11.560 ;   0.718 ; FR ; CELL ; 1      ; FF_X77_Y6_N10             ; crc_fpga_demo:u_demo|debounce_count[1][3]~DUPLICATE                          ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total     ; Incr     ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 100.000   ; 100.000  ;    ;      ;        ;                           ; latch edge time                                                              ;
+; 107.409   ; 7.409    ;    ;      ;        ;                           ; clock path                                                                   ;
+;   100.000 ;   0.000  ;    ;      ;        ;                           ; source latency                                                               ;
+;   100.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   100.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   100.661 ;   0.661  ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   101.632 ;   0.971  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   101.901 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   101.901 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   101.762 ;   -0.139 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   101.762 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   103.084 ;   1.322  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   103.922 ;   0.838  ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   104.169 ;   0.247  ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   105.825 ;   1.656  ; RR ; IC   ; 1      ; FF_X77_Y6_N10             ; u_demo|debounce_count[1][3]~DUPLICATE|clk                                    ;
+;   106.231 ;   0.406  ; RR ; CELL ; 1      ; FF_X77_Y6_N10             ; crc_fpga_demo:u_demo|debounce_count[1][3]~DUPLICATE                          ;
+;   107.409 ;   1.178  ;    ;      ;        ;                           ; clock pessimism removed                                                      ;
+; 107.329   ; -0.080   ;    ;      ;        ;                           ; clock uncertainty                                                            ;
+; 107.329   ; 0.000    ;    ; uTsu ; 1      ; FF_X77_Y6_N10             ; crc_fpga_demo:u_demo|debounce_count[1][3]~DUPLICATE                          ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #3: Setup slack is 95.769 
+===============================================================================
++------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                   ;
++--------------------+---------------------------------------------------------------------------+
+; Property           ; Value                                                                     ;
++--------------------+---------------------------------------------------------------------------+
+; From Node          ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                      ;
+; To Node            ; crc_fpga_demo:u_demo|debounce_count[1][11]~DUPLICATE                      ;
+; Launch Clock       ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 11.560                                                                    ;
+; Data Required Time ; 107.329                                                                   ;
+; Slack              ; 95.769                                                                    ;
++--------------------+---------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Property               ; Value   ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 100.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -0.076  ;       ;             ;            ;        ;        ;
+; Data Delay             ; 4.075   ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;         ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;         ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 4.083       ; 55         ; 0.000  ; 2.017  ;
+;    Cell                ;         ; 6     ; 3.402       ; 45         ; 0.155  ; 1.571  ;
+;   Data                 ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 3     ; 2.477       ; 61         ; 0.641  ; 0.939  ;
+;    Cell                ;         ; 4     ; 1.598       ; 39         ; 0.000  ; 0.718  ;
+;    uTco                ;         ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 3.465       ; 54         ; 0.000  ; 1.656  ;
+;    Cell                ;         ; 5     ; 2.905       ; 46         ; 0.247  ; 1.322  ;
+;    PLL Compensation    ;         ; 1     ; -0.139      ; 0          ; -0.139 ; -0.139 ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                  ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                           ; launch edge time                                                             ;
+; 7.485    ; 7.485   ;    ;      ;        ;                           ; clock path                                                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                           ; source latency                                                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   0.661  ;   0.661 ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   1.756  ;   1.095 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.046  ;   0.290 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.046  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.201  ;   0.155 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.201  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.772  ;   1.571 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.743  ;   0.971 ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.011  ;   0.268 ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.028  ;   2.017 ; RR ; IC   ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|clk                                   ;
+;   7.485  ;   0.457 ; RR ; CELL ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+; 11.560   ; 4.075   ;    ;      ;        ;                           ; data path                                                                    ;
+;   7.485  ;   0.000 ;    ; uTco ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+;   7.485  ;   0.000 ; FF ; CELL ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|q                                     ;
+;   8.126  ;   0.641 ; FF ; IC   ; 1      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|datac                                                        ;
+;   8.566  ;   0.440 ; FF ; CELL ; 2      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|combout                                                      ;
+;   9.505  ;   0.939 ; FF ; IC   ; 1      ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|datac                                          ;
+;   9.945  ;   0.440 ; FF ; CELL ; 20     ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|combout                                        ;
+;   10.842 ;   0.897 ; FF ; IC   ; 1      ; FF_X77_Y6_N34             ; u_demo|debounce_count[1][11]~DUPLICATE|sclr                                  ;
+;   11.560 ;   0.718 ; FR ; CELL ; 1      ; FF_X77_Y6_N34             ; crc_fpga_demo:u_demo|debounce_count[1][11]~DUPLICATE                         ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total     ; Incr     ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 100.000   ; 100.000  ;    ;      ;        ;                           ; latch edge time                                                              ;
+; 107.409   ; 7.409    ;    ;      ;        ;                           ; clock path                                                                   ;
+;   100.000 ;   0.000  ;    ;      ;        ;                           ; source latency                                                               ;
+;   100.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   100.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   100.661 ;   0.661  ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   101.632 ;   0.971  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   101.901 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   101.901 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   101.762 ;   -0.139 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   101.762 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   103.084 ;   1.322  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   103.922 ;   0.838  ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   104.169 ;   0.247  ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   105.825 ;   1.656  ; RR ; IC   ; 1      ; FF_X77_Y6_N34             ; u_demo|debounce_count[1][11]~DUPLICATE|clk                                   ;
+;   106.231 ;   0.406  ; RR ; CELL ; 1      ; FF_X77_Y6_N34             ; crc_fpga_demo:u_demo|debounce_count[1][11]~DUPLICATE                         ;
+;   107.409 ;   1.178  ;    ;      ;        ;                           ; clock pessimism removed                                                      ;
+; 107.329   ; -0.080   ;    ;      ;        ;                           ; clock uncertainty                                                            ;
+; 107.329   ; 0.000    ;    ; uTsu ; 1      ; FF_X77_Y6_N34             ; crc_fpga_demo:u_demo|debounce_count[1][11]~DUPLICATE                         ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #4: Setup slack is 95.772 
+===============================================================================
++------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                   ;
++--------------------+---------------------------------------------------------------------------+
+; Property           ; Value                                                                     ;
++--------------------+---------------------------------------------------------------------------+
+; From Node          ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                      ;
+; To Node            ; crc_fpga_demo:u_demo|debounce_count[1][3]                                 ;
+; Launch Clock       ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 11.563                                                                    ;
+; Data Required Time ; 107.335                                                                   ;
+; Slack              ; 95.772                                                                    ;
++--------------------+---------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Property               ; Value   ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 100.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -0.070  ;       ;             ;            ;        ;        ;
+; Data Delay             ; 4.078   ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;         ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;         ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 4.083       ; 55         ; 0.000  ; 2.017  ;
+;    Cell                ;         ; 6     ; 3.402       ; 45         ; 0.155  ; 1.571  ;
+;   Data                 ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 3     ; 2.477       ; 61         ; 0.641  ; 0.939  ;
+;    Cell                ;         ; 4     ; 1.601       ; 39         ; 0.000  ; 0.721  ;
+;    uTco                ;         ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 3.465       ; 54         ; 0.000  ; 1.656  ;
+;    Cell                ;         ; 5     ; 2.911       ; 46         ; 0.247  ; 1.322  ;
+;    PLL Compensation    ;         ; 1     ; -0.139      ; 0          ; -0.139 ; -0.139 ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                  ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                           ; launch edge time                                                             ;
+; 7.485    ; 7.485   ;    ;      ;        ;                           ; clock path                                                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                           ; source latency                                                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   0.661  ;   0.661 ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   1.756  ;   1.095 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.046  ;   0.290 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.046  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.201  ;   0.155 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.201  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.772  ;   1.571 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.743  ;   0.971 ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.011  ;   0.268 ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.028  ;   2.017 ; RR ; IC   ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|clk                                   ;
+;   7.485  ;   0.457 ; RR ; CELL ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+; 11.563   ; 4.078   ;    ;      ;        ;                           ; data path                                                                    ;
+;   7.485  ;   0.000 ;    ; uTco ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+;   7.485  ;   0.000 ; FF ; CELL ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|q                                     ;
+;   8.126  ;   0.641 ; FF ; IC   ; 1      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|datac                                                        ;
+;   8.566  ;   0.440 ; FF ; CELL ; 2      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|combout                                                      ;
+;   9.505  ;   0.939 ; FF ; IC   ; 1      ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|datac                                          ;
+;   9.945  ;   0.440 ; FF ; CELL ; 20     ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|combout                                        ;
+;   10.842 ;   0.897 ; FF ; IC   ; 1      ; FF_X77_Y6_N11             ; u_demo|debounce_count[1][3]|sclr                                             ;
+;   11.563 ;   0.721 ; FR ; CELL ; 1      ; FF_X77_Y6_N11             ; crc_fpga_demo:u_demo|debounce_count[1][3]                                    ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total     ; Incr     ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 100.000   ; 100.000  ;    ;      ;        ;                           ; latch edge time                                                              ;
+; 107.415   ; 7.415    ;    ;      ;        ;                           ; clock path                                                                   ;
+;   100.000 ;   0.000  ;    ;      ;        ;                           ; source latency                                                               ;
+;   100.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   100.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   100.661 ;   0.661  ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   101.632 ;   0.971  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   101.901 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   101.901 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   101.762 ;   -0.139 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   101.762 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   103.084 ;   1.322  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   103.922 ;   0.838  ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   104.169 ;   0.247  ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   105.825 ;   1.656  ; RR ; IC   ; 1      ; FF_X77_Y6_N11             ; u_demo|debounce_count[1][3]|clk                                              ;
+;   106.237 ;   0.412  ; RR ; CELL ; 1      ; FF_X77_Y6_N11             ; crc_fpga_demo:u_demo|debounce_count[1][3]                                    ;
+;   107.415 ;   1.178  ;    ;      ;        ;                           ; clock pessimism removed                                                      ;
+; 107.335   ; -0.080   ;    ;      ;        ;                           ; clock uncertainty                                                            ;
+; 107.335   ; 0.000    ;    ; uTsu ; 1      ; FF_X77_Y6_N11             ; crc_fpga_demo:u_demo|debounce_count[1][3]                                    ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+
+Path #5: Setup slack is 95.772 
+===============================================================================
++------------------------------------------------------------------------------------------------+
+; Path Summary                                                                                   ;
++--------------------+---------------------------------------------------------------------------+
+; Property           ; Value                                                                     ;
++--------------------+---------------------------------------------------------------------------+
+; From Node          ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                      ;
+; To Node            ; crc_fpga_demo:u_demo|debounce_count[1][11]                                ;
+; Launch Clock       ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Latch Clock        ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;
+; Data Arrival Time  ; 11.563                                                                    ;
+; Data Required Time ; 107.335                                                                   ;
+; Slack              ; 95.772                                                                    ;
++--------------------+---------------------------------------------------------------------------+
+
++---------------------------------------------------------------------------------------+
+; Statistics                                                                            ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Property               ; Value   ; Count ; Total Delay ; % of Total ; Min    ; Max    ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+; Setup Relationship     ; 100.000 ;       ;             ;            ;        ;        ;
+; Clock Skew             ; -0.070  ;       ;             ;            ;        ;        ;
+; Data Delay             ; 4.078   ;       ;             ;            ;        ;        ;
+; Number of Logic Levels ;         ; 2     ;             ;            ;        ;        ;
+; Physical Delays        ;         ;       ;             ;            ;        ;        ;
+;  Arrival Path          ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 4.083       ; 55         ; 0.000  ; 2.017  ;
+;    Cell                ;         ; 6     ; 3.402       ; 45         ; 0.155  ; 1.571  ;
+;   Data                 ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 3     ; 2.477       ; 61         ; 0.641  ; 0.939  ;
+;    Cell                ;         ; 4     ; 1.601       ; 39         ; 0.000  ; 0.721  ;
+;    uTco                ;         ; 1     ; 0.000       ; 0          ; 0.000  ; 0.000  ;
+;  Required Path         ;         ;       ;             ;            ;        ;        ;
+;   Clock                ;         ;       ;             ;            ;        ;        ;
+;    IC                  ;         ; 6     ; 3.465       ; 54         ; 0.000  ; 1.656  ;
+;    Cell                ;         ; 5     ; 2.911       ; 46         ; 0.247  ; 1.322  ;
+;    PLL Compensation    ;         ; 1     ; -0.139      ; 0          ; -0.139 ; -0.139 ;
++------------------------+---------+-------+-------------+------------+--------+--------+
+Note: Negative delays are omitted from totals when calculating percentages
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Arrival Path                                                                                                                                  ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total    ; Incr    ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 0.000    ; 0.000   ;    ;      ;        ;                           ; launch edge time                                                             ;
+; 7.485    ; 7.485   ;    ;      ;        ;                           ; clock path                                                                   ;
+;   0.000  ;   0.000 ;    ;      ;        ;                           ; source latency                                                               ;
+;   0.000  ;   0.000 ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   0.000  ;   0.000 ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   0.661  ;   0.661 ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   1.756  ;   1.095 ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   2.046  ;   0.290 ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   2.046  ;   0.000 ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   2.201  ;   0.155 ; RR ; CELL ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   2.201  ;   0.000 ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   3.772  ;   1.571 ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   4.743  ;   0.971 ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   5.011  ;   0.268 ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   7.028  ;   2.017 ; RR ; IC   ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|clk                                   ;
+;   7.485  ;   0.457 ; RR ; CELL ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+; 11.563   ; 4.078   ;    ;      ;        ;                           ; data path                                                                    ;
+;   7.485  ;   0.000 ;    ; uTco ; 1      ; FF_X77_Y6_N31             ; crc_fpga_demo:u_demo|debounce_count[1][10]~DUPLICATE                         ;
+;   7.485  ;   0.000 ; FF ; CELL ; 1      ; FF_X77_Y6_N31             ; u_demo|debounce_count[1][10]~DUPLICATE|q                                     ;
+;   8.126  ;   0.641 ; FF ; IC   ; 1      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|datac                                                        ;
+;   8.566  ;   0.440 ; FF ; CELL ; 2      ; LABCELL_X79_Y6_N30        ; u_demo|Equal1~0|combout                                                      ;
+;   9.505  ;   0.939 ; FF ; IC   ; 1      ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|datac                                          ;
+;   9.945  ;   0.440 ; FF ; CELL ; 20     ; LABCELL_X80_Y7_N6         ; u_demo|debounce_count[1][0]~0|combout                                        ;
+;   10.842 ;   0.897 ; FF ; IC   ; 1      ; FF_X77_Y6_N35             ; u_demo|debounce_count[1][11]|sclr                                            ;
+;   11.563 ;   0.721 ; FR ; CELL ; 1      ; FF_X77_Y6_N35             ; crc_fpga_demo:u_demo|debounce_count[1][11]                                   ;
++----------+---------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Data Required Path                                                                                                                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; Total     ; Incr     ; RF ; Type ; Fanout ; Location                  ; Element                                                                      ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+; 100.000   ; 100.000  ;    ;      ;        ;                           ; latch edge time                                                              ;
+; 107.415   ; 7.415    ;    ;      ;        ;                           ; clock path                                                                   ;
+;   100.000 ;   0.000  ;    ;      ;        ;                           ; source latency                                                               ;
+;   100.000 ;   0.000  ;    ;      ; 1      ; PIN_AF14                  ; CLOCK_50                                                                     ;
+;   100.000 ;   0.000  ; RR ; IC   ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|i                                                             ;
+;   100.661 ;   0.661  ; RR ; CELL ; 1      ; IOIBUF_X32_Y0_N1          ; CLOCK_50~input|o                                                             ;
+;   101.632 ;   0.971  ; RR ; IC   ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkin[0]   ;
+;   101.901 ;   0.269  ; RR ; CELL ; 1      ; PLLREFCLKSELECT_X0_Y7_N0  ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_REFCLK_SELECT|clkout     ;
+;   101.901 ;   0.000  ; RR ; IC   ; 10     ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|refclkin      ;
+;   101.762 ;   -0.139 ; RR ; COMP ; 1      ; FRACTIONALPLL_X0_Y1_N0    ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~FRACTIONAL_PLL|vcoph[0]      ;
+;   101.762 ;   0.000  ; RR ; IC   ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ;
+;   103.084 ;   1.322  ; RR ; CELL ; 1      ; PLLOUTPUTCOUNTER_X0_Y5_N1 ; u_pll|crc_pll_inst|altera_pll_i|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ;
+;   103.922 ;   0.838  ; RR ; IC   ; 1      ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|inclk                 ;
+;   104.169 ;   0.247  ; RR ; CELL ; 162    ; CLKCTRL_G4                ; u_pll|crc_pll_inst|altera_pll_i|outclk_wire[0]~CLKENA0|outclk                ;
+;   105.825 ;   1.656  ; RR ; IC   ; 1      ; FF_X77_Y6_N35             ; u_demo|debounce_count[1][11]|clk                                             ;
+;   106.237 ;   0.412  ; RR ; CELL ; 1      ; FF_X77_Y6_N35             ; crc_fpga_demo:u_demo|debounce_count[1][11]                                   ;
+;   107.415 ;   1.178  ;    ;      ;        ;                           ; clock pessimism removed                                                      ;
+; 107.335   ; -0.080   ;    ;      ;        ;                           ; clock uncertainty                                                            ;
+; 107.335   ; 0.000    ;    ; uTsu ; 1      ; FF_X77_Y6_N35             ; crc_fpga_demo:u_demo|debounce_count[1][11]                                   ;
++-----------+----------+----+------+--------+---------------------------+------------------------------------------------------------------------------+
+
+----------------------------
+; Extra Fitter Information ;
+----------------------------
+HTML report is unavailable in plain text report export.
+
+

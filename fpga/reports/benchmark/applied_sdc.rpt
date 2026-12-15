@@ -1,0 +1,74 @@
++---------------------------------------------------------------------------------------------------------------------+
+; Create Clock                                                                                                        ;
++--------------+------+---------+------------------+-------------------+-----------+-----------------------+----------+
+; SDC Command  ; Name ; Period  ; Waveform         ; Targets           ; Add Clock ; Location              ; Comments ;
++--------------+------+---------+------------------+-------------------+-----------+-----------------------+----------+
+; create_clock ; clk  ; 100.000 ; { 0.000 50.000 } ; [get_ports {clk}] ;           ; crc16_benchmark.sdc:3 ;          ;
++--------------+------+---------+------------------+-------------------+-----------+-----------------------+----------+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Set Clock Uncertainty                                                                                                                 ;
++-----------------------+--------+------------+--------------------+----------+--------------------+-------------+-----------+----------+
+; SDC Command           ; Flags  ; From Flags ; From               ; To Flags ; To                 ; Uncertainty ; Source    ; Comments ;
++-----------------------+--------+------------+--------------------+----------+--------------------+-------------+-----------+----------+
+; set_clock_uncertainty ; -setup ; -rise_from ; [get_clocks {clk}] ; -rise_to ; [get_clocks {clk}] ; 0.180       ; Generated ;          ;
+; set_clock_uncertainty ; -hold  ; -rise_from ; [get_clocks {clk}] ; -rise_to ; [get_clocks {clk}] ; 0.080       ; Generated ;          ;
+; set_clock_uncertainty ; -setup ; -rise_from ; [get_clocks {clk}] ; -fall_to ; [get_clocks {clk}] ; 0.180       ; Generated ;          ;
+; set_clock_uncertainty ; -hold  ; -rise_from ; [get_clocks {clk}] ; -fall_to ; [get_clocks {clk}] ; 0.080       ; Generated ;          ;
+; set_clock_uncertainty ; -setup ; -fall_from ; [get_clocks {clk}] ; -rise_to ; [get_clocks {clk}] ; 0.180       ; Generated ;          ;
+; set_clock_uncertainty ; -hold  ; -fall_from ; [get_clocks {clk}] ; -rise_to ; [get_clocks {clk}] ; 0.080       ; Generated ;          ;
+; set_clock_uncertainty ; -setup ; -fall_from ; [get_clocks {clk}] ; -fall_to ; [get_clocks {clk}] ; 0.180       ; Generated ;          ;
+; set_clock_uncertainty ; -hold  ; -fall_from ; [get_clocks {clk}] ; -fall_to ; [get_clocks {clk}] ; 0.080       ; Generated ;          ;
++-----------------------+--------+------------+--------------------+----------+--------------------+-------------+-----------+----------+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Set Input Delay                                                                                                                                                                                                   ;
++-----------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+----------------------------+-----------------------+----------+
+; SDC Command     ; Add Delay  ; Partition Boundary Port ; Source Latency Included ; Clock Fall ; Flags ; Clock Name       ; Reference Pin ; Delay  ; Ports                      ; Location              ; Comments ;
++-----------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+----------------------------+-----------------------+----------+
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[0]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[1]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[2]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[3]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[4]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[5]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[6]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports data_in[7]]     ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[0]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[1]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[2]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[3]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[4]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[5]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[6]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[7]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[8]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[9]]  ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[10]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[11]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[12]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[13]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[14]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[15]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[16]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[17]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[18]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[19]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[20]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[21]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[22]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error_mask[23]] ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports rst]            ; crc16_benchmark.sdc:9 ;          ;
+; set_input_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports start]          ; crc16_benchmark.sdc:9 ;          ;
++-----------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+----------------------------+-----------------------+----------+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Set Output Delay                                                                                                                                                                                           ;
++------------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+-------------------+------------------------+----------+
+; SDC Command      ; Add Delay  ; Partition Boundary Port ; Source Latency Included ; Clock Fall ; Flags ; Clock Name       ; Reference Pin ; Delay  ; Ports             ; Location               ; Comments ;
++------------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+-------------------+------------------------+----------+
+; set_output_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports busy]  ; crc16_benchmark.sdc:14 ;          ;
+; set_output_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports done]  ; crc16_benchmark.sdc:14 ;          ;
+; set_output_delay ; -add_delay ;                         ;                         ;            ;       ; [get_clocks clk] ;               ; 20.000 ; [get_ports error] ; crc16_benchmark.sdc:14 ;          ;
++------------------+------------+-------------------------+-------------------------+------------+-------+------------------+---------------+--------+-------------------+------------------------+----------+
+
