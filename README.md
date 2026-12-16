@@ -1,6 +1,6 @@
 # CRC-16 Error Detection Core
 
-**A portable bit-serial digital core, from SystemVerilog RTL to FPGA implementation and SKY130 ASIC physical layout.**
+**A CRC-16 digital core designed in SystemVerilog and implemented on FPGA and ASIC.**
 
 ![SystemVerilog](https://img.shields.io/badge/RTL-SystemVerilog-2563eb)
 ![CRC](https://img.shields.io/badge/CRC-16%2FIBM--3740-475569)
@@ -14,15 +14,13 @@
 
 [Specification](docs/specification.md) · [ASIC implementation](docs/asic_implementation.md) · [FPGA implementation](docs/fpga_implementation.md) · [Verification evidence](docs/evidence/) · [FPGA reports](fpga/reports/)
 
-> **Development status:** RTL verification, ASIC physical implementation, FPGA compilation, simulation, timing analysis and preliminary power estimation are complete. The frozen engineering baseline is [`v1.0-fpga`](../../tree/v1.0-fpga).
-
 ## Project overview
 
-This project implements a fixed-length CRC-16 packet integrity checker with an internal error-injection mechanism. It generates a checksum for an 8-bit payload, constructs a 24-bit frame, applies a configurable error mask, recalculates the CRC of the received payload, and compares it against the received CRC.
+This project uses CRC-16 to detect errors in a data frame. The core calculates a 16-bit CRC from an 8-bit payload and combines them into a 24-bit frame. An error mask is then applied to the frame. The core recalculates the CRC from the received payload and compares it with the received CRC to check for errors.
 
-A single bit-serial CRC engine is reused for generation and verification to prioritize hardware simplicity and area efficiency. A six-state controller coordinates the datapath. The original four RTL modules are unchanged between the standalone ASIC and FPGA implementations.
+We use one bit-serial CRC engine for both generation and verification to reduce the amount of hardware needed. A six-state FSM controls each step of the process. The same four RTL modules are used for both FPGA and ASIC implementations.
 
-The project demonstrates digital hardware design, functional verification, FPGA prototyping and an open-source RTL-to-GDSII flow. It is an error-detection core, not a complete network interface, error-correction system or cryptographic authentication mechanism.
+The main focus is designing and testing the CRC core, implementing it on FPGA, and generating an ASIC layout using LibreLane. The core detects errors but does not correct them or send data over a communication network.
 
 ## Results at a glance
 
@@ -33,7 +31,7 @@ The project demonstrates digital hardware design, functional verification, FPGA 
 | Verilator lint passed | 8,172 functional GLS cases passed | 6/6 demonstration modes passed in simulation |
 | 18-cycle transaction latency | 147.65 MHz estimated internal Fmax | 166.31 MHz estimated standalone internal Fmax |
 
-All implementations target **10 MHz**, with a core processing latency of **1.8 µs** and a maximum calculated sustained payload throughput of **4 Mbps**. Frequency and power results are implementation-tool estimates, not measurements of physical hardware.
+The target clock is **10 MHz**, with a processing latency of **1.8 µs** and a calculated maximum payload throughput of **4 Mbps**. The Fmax and power values are estimates from the implementation tools.
 
 ## System specification
 
@@ -61,35 +59,35 @@ All implementations target **10 MHz**, with a core processing latency of **1.8 �
 
 ```mermaid
 flowchart TD
-    I[Payload and error mask] --> D[crc_datapath]
-    C[crc_controller - six-state FSM] -->|Control| D
-    D -->|Selected payload bit| E[crc_engine - 16-bit CRC register]
-    E -->|CRC remainder| D
-    D --> F[Frame assembly and XOR injection]
-    F --> V[Received payload and CRC]
+    I[Payload and mask] --> D[crc_datapath]
+    C[crc_controller] -->|Control| D
+    D -->|Data bit| E[crc_engine]
+    E -->|CRC| D
+    D --> F[Frame and XOR]
+    F --> V[Received frame]
     V --> D
-    D --> R[CRC comparison]
-    R --> O[Error result]
+    D --> R[CRC compare]
+    R --> O[Error]
     C --> S[Busy and done]
 ```
 
-The diagram is a functional abstraction; the frame and verification operations share the datapath and CRC engine rather than representing separate processing engines.
+This diagram shows how the modules work together. CRC generation and verification use the same engine.
 
 ### RTL hierarchy
 
 ```text
 crc_core
-├── crc_controller     Transaction sequencing and control
+├── crc_controller     FSM and control signals
 └── crc_datapath       Payload, mask, frame operations and comparison
     └── crc_engine     Bit-serial CRC calculation
 ```
 
 | Module | Responsibility |
 |---|---|
-| [`crc_core.sv`](src/crc_core.sv) | Portable top-level interface and integration |
-| [`crc_controller.sv`](src/crc_controller.sv) | State transitions, bit sequencing and transaction control |
-| [`crc_datapath.sv`](src/crc_datapath.sv) | Data storage, frame construction, injection and comparison |
-| [`crc_engine.sv`](src/crc_engine.sv) | Shift-register CRC recurrence and polynomial feedback |
+| [`crc_core.sv`](src/crc_core.sv) | Connects the controller and datapath |
+| [`crc_controller.sv`](src/crc_controller.sv) | Controls the FSM and bit counter |
+| [`crc_datapath.sv`](src/crc_datapath.sv) | Stores data, builds the frame, injects errors and compares CRC values |
+| [`crc_engine.sv`](src/crc_engine.sv) | Calculates the CRC using shift and XOR operations |
 
 ### Core interface
 
@@ -109,18 +107,18 @@ crc_core
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE
-    IDLE --> IDLE: No start
-    IDLE --> GENERATE: Accept start
+    IDLE --> IDLE: Wait
+    IDLE --> GENERATE: Start
     GENERATE --> GENERATE: More bits
-    GENERATE --> INJECT: Last original bit
-    INJECT --> VERIFY: Capture and reinitialize
+    GENERATE --> INJECT: Last bit
+    INJECT --> VERIFY: Init CRC
     VERIFY --> VERIFY: More bits
-    VERIFY --> COMPARE: Last received bit
-    COMPARE --> DONE: Latch result
+    VERIFY --> COMPARE: Last bit
+    COMPARE --> DONE: Result
     DONE --> IDLE
 ```
 
-Reset returns the core to IDLE from any state. Inputs are captured at transaction acceptance. The engine processes eight generation bits, is reinitialized during injection, and processes eight verification bits before comparison.
+Reset returns the core to IDLE from any state. When start is accepted, the payload and error mask are stored. The engine processes eight payload bits, resets its CRC value during injection, and processes eight received payload bits before comparison.
 
 | Rising edge | Operation |
 |---|---|
@@ -140,18 +138,18 @@ Generated CRC          : 04BF
 Transmitted frame      : A504BF
 Error mask             : 010000
 Received frame         : A404BF
-Recalculated CRC of A4 : 149E
+Recalculated CRC of A4  : 149E
 Received CRC           : 04BF
 Error detected         : 1
 ```
 
 The error mask is applied using a bitwise XOR across all 24 frame bits. A one in the mask flips the corresponding bit. A zero leaves it unchanged.
 
-The core detects corruption by comparing the recalculated CRC against the received CRC. Some nonzero masks transform a valid frame into another valid frame and are intentionally undetectable. The demonstration includes this case to illustrate the limits of CRC rather than implying perfect detection.
+An error is detected when the two CRC values are different. Some error masks can change a valid frame into another valid frame, so CRC cannot detect every error. This case is also included in the demonstration.
 
 ## Functional verification
 
-The independent Python golden model uses the CRC-16 polynomial with the specified initialization. Self-checking SystemVerilog testbenches compare actual results against expected results.
+The Python golden model calculates the expected CRC using the selected polynomial and initial value. The SystemVerilog testbenches automatically compare the core output with the expected result.
 
 | Test category | Cases |
 |---|---:|
@@ -163,29 +161,32 @@ The independent Python golden model uses the CRC-16 polynomial with the specifie
 | Random masks | 1,024 |
 | **Total** | **8,172** |
 
-All 8,172 RTL cases and all 8,172 ASIC functional gate-level cases passed their expected-result checks. The RTL campaign also exercised all six FSM states, nine normal state transitions and reset from all six states. Passing expected undetectable cases does not mean the CRC detects every possible corruption.
+All 8,172 RTL tests and 8,172 ASIC functional gate-level simulation tests passed. The RTL tests also covered all six FSM states, nine normal state transitions and reset from all six states. A test passes when the result matches the expected output, including cases where an error is not detected.
 
 ### Integrated FPGA simulation
 
 ![Integrated FPGA simulation waveform](fpga/reports/top_questa_waveform_full.png)
 
-*Archived Questa simulation of the board wrapper and vendor PLL model, including error-mode transactions and reset behavior. The simulation uses a reduced debounce parameter; it is not a physical board measurement.*
+*Questa simulation of the FPGA wrapper and PLL model, showing the error modes and reset behavior. A smaller debounce value is used to speed up the simulation.*
 
 Additional evidence: [Icarus wrapper simulation](fpga/reports/demo_iverilog.log), [Questa wrapper simulation](fpga/reports/demo_questa.log), [integrated simulation log](fpga/reports/top_questa.log), [PLL waveform](fpga/reports/top_questa_waveform_pll.png), [reset waveform](fpga/reports/top_questa_waveform_reset.png).
 
 ## ASIC implementation — SKY130A
 
-The portable core was hardened using LibreLane, Yosys, OpenROAD and the SKY130 high-density standard-cell library (`sky130_fd_sc_hd`). The implementation uses the original RTL without FPGA-specific primitives.
+The ASIC layout was generated using LibreLane, Yosys, OpenROAD and the SKY130 high-density standard-cell library (`sky130_fd_sc_hd`). The original RTL is used without FPGA-specific components.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[RTL] --> B[Synthesis]
-    B --> C[Floorplan and PDN]
-    C --> D[Placement]
+    B --> C[Floorplan]
+    C --> P[PDN]
+    P --> D[Placement]
     D --> E[CTS]
     E --> F[Routing]
-    F --> G[Extraction and STA]
-    G --> H[GDSII and verification]
+    F --> G[Extraction]
+    G --> T[STA]
+    T --> H[GDSII]
+    H --> V[DRC and LVS]
 ```
 
 ### Final physical layout
@@ -215,7 +216,7 @@ flowchart LR
 
 ### Optimization experiments
 
-Ten implementation configurations were evaluated without modifying the core RTL. Run 07 was selected after die-size and buffer-selection refinements. Subsequent experiments did not further reduce the remaining slew count.
+We tested ten ASIC configurations without changing the core RTL. Run 07 was selected after adjusting the die size and buffer settings. The later runs did not reduce the number of slew violations further.
 
 | Metric | Initial baseline | Selected Run 07 | Reduction |
 |---|---:|---:|---:|
@@ -230,33 +231,35 @@ See the [ASIC implementation report](docs/asic_implementation.md), [optimization
 
 ## FPGA implementation — Cyclone V
 
-Target: **Terasic DE1-SoC**, device `5CSEMA5F31C6`, Quartus Prime Lite `25.1std.0` Build 1129. The actual board model and hardware operation remain to be confirmed during physical validation.
+Target board: **Terasic DE1-SoC**, device `5CSEMA5F31C6`. The design was compiled using Quartus Prime Lite `25.1std.0` Build 1129.
 
-Two independent Quartus projects are maintained:
+We use two separate Quartus projects:
 
 | Project | Purpose | Top-level entity |
 |---|---|---|
-| [`crc16_fpga`](fpga/quartus/) | Board demonstration with PLL and human-operated I/O | `crc_fpga_top` |
-| [`crc16_benchmark`](fpga/benchmark/) | Unrestricted standalone core for ASIC comparison | `crc_core` |
+| [`crc16_fpga`](fpga/quartus/) | Board demonstration with PLL, switches, buttons and LEDs | `crc_fpga_top` |
+| [`crc16_benchmark`](fpga/benchmark/) | CRC core with the full 24-bit error mask for ASIC comparison | `crc_core` |
 
 ```mermaid
 flowchart TD
-    REF[50 MHz reference] --> PLL[PLL - 10 MHz]
+    REF[50 MHz] --> PLL[10 MHz PLL]
     RESET[Reset button] --> PLL
-    PLL --> RS[Reset synchronizer]
-    PLL --> CORE[Portable CRC core]
+    RESET --> RS[Reset sync]
+    PLL -->|Locked| RS
+    PLL -->|Clock| CORE[CRC core]
     RS --> CORE
-    SW[Payload switches] --> SYNC[Two-stage synchronizers]
-    KEY[Control buttons] --> BTN[Synchronization and debounce]
-    BTN --> MODE[Six error modes and start control]
+    SW[Switches] --> SYNC[Switch sync]
+    KEY[Buttons] --> BS[Button sync]
+    BS --> DB[Debounce]
+    DB --> MODE[Mode and start]
     SYNC --> CORE
     MODE --> CORE
-    CORE --> LED[Busy and retained result LEDs]
-    SYNC --> HEX[Hexadecimal displays]
+    CORE --> LED[Status LEDs]
+    SYNC --> HEX[HEX displays]
     MODE --> HEX
 ```
 
-The demonstration adds a 50-to-10 MHz PLL, synchronized reset release, two-stage input synchronizers, 10 ms button debounce, mode selection and retained visual results. The vendor-specific IP remains outside the portable core.
+The FPGA wrapper uses a PLL to convert the 50 MHz board clock to 10 MHz. It also includes reset synchronization, two-stage input synchronizers, 10 ms button debounce, error-mode selection and registers to hold the LED results. FPGA-specific IP is kept outside the CRC core.
 
 ### Board controls
 
@@ -285,7 +288,7 @@ For payload `0xA5`, the expected result is:
 | 4 | `00FFFF` | `A5FB40` | 1 |
 | 5 | `011021` | `A4149E` | 0 |
 
-Mode 5 deliberately applies a nonzero multiple of the generator polynomial, producing another valid codeword. All six expected results were verified in simulation. Hardware results must be recorded separately.
+Mode 5 uses an error mask that is equal to the generator polynomial. It changes the frame into another valid codeword, so the error output remains 0. All six modes produced the expected results in simulation.
 
 ### Programming the demonstration
 
@@ -295,13 +298,13 @@ Mode 5 deliberately applies a nonzero multiple of the generator polynomial, prod
 4. Reset, set switches to `0xA5`, select each mode and press Start. Compare the retained LEDs against the expected results above.
 5. Record actual results, reset behavior, repeated transactions and hardware evidence.
 
-Keep the payload switches stable before starting a transaction. The busy pulse is approximately 1.9 µs and is too brief for reliable visual observation. The done and error LEDs retain the previous transaction result until a new start or reset.
+Keep the payload switches stable before pressing Start. The busy pulse lasts about 1.9 µs, so it is too short to see clearly. The Done and Error LEDs hold the last result until another transaction starts or reset is pressed.
 
-**Do not program the standalone benchmark SOF:** its data pins were automatically allocated for analysis, not mapped to the board peripherals.
+**Use only the board demonstration SOF for programming.** The benchmark uses automatically assigned data pins that are not mapped to the board switches and displays.
 
 ## FPGA vs. ASIC comparison
 
-The primary comparison uses the standalone FPGA and ASIC implementations of the same core. The demonstration system is shown separately to distinguish the added board-interface hardware.
+We compare the standalone FPGA core with the ASIC core because both use the same RTL and interface. The FPGA demonstration is listed separately because it includes extra hardware for the board controls and displays.
 
 | Metric | ASIC core | Standalone FPGA | FPGA demonstration |
 |---|---:|---:|---:|
@@ -321,9 +324,9 @@ The primary comparison uses the standalone FPGA and ASIC implementations of the 
 | Core payload throughput | 4 Mbps | 4 Mbps | 4 Mbps |
 | Estimated total power | 0.0843129 mW | 422.24 mW | 437.63 mW |
 
-The Fmax values are internal timing estimates. The native standalone Quartus report also gives 35.01 MHz under its original timing scope, which is consistent with the overall worst setup slack of 71.440 ns and the benchmark's external delay assumptions. These metrics are not interchangeable and are not measured maximum clock frequencies.
+The internal Fmax estimates are based on register-to-register setup timing. Quartus also reports 35.01 MHz for the standalone benchmark, which matches the estimate calculated from the overall setup slack of 71.440 ns. The benchmark uses 20 ns input and output delay assumptions. These values have not been measured on hardware.
 
-ALMs and standard cells are different resource units. The FPGA total thermal power includes device-level static and I/O power; the ASIC result represents a dedicated circuit. The estimates have different activity and device assumptions, so their ratio is not a direct measure of CRC energy efficiency.
+ALMs and standard cells are different types of hardware resources, so their counts cannot be compared directly. FPGA power includes static power from the device and I/O power, while ASIC power is estimated for the dedicated circuit. The power estimates also use different assumptions.
 
 ### Power breakdown
 
@@ -334,7 +337,7 @@ ALMs and standard cells are different resource units. The FPGA total thermal pow
 | I/O thermal | 10.86 mW | 11.85 mW |
 | Total | 422.24 mW | 437.63 mW |
 
-Both FPGA estimates use vectorless activity estimation with low confidence. Default input activity was 12.5% for the standalone design and 10 transitions/s for the board demonstration. The PLL hierarchy is attributed 10.58 mW in the demonstration report. HPS power was not established.
+Both FPGA power estimates use vectorless estimation with low confidence. The input activity settings are 12.5% for the standalone core and 10 transitions/s for the board demonstration. The power report estimates 10.58 mW for the PLL module. HPS power is not included in the comparison.
 
 Raw FPGA evidence: [standalone timing](fpga/reports/benchmark/internal_timing.log) · [standalone power](fpga/reports/benchmark/crc16_benchmark.pow.rpt) · [board timing](fpga/reports/final/crc_fpga_top.sta.summary) · [board power](fpga/reports/final/crc_fpga_top.pow.rpt).
 
@@ -363,7 +366,7 @@ crc16-core/
 
 ## Getting started
 
-This repository is private. Authorized collaborators can clone it and create a branch from the frozen development baseline for independent verification:
+Clone the repository and create a separate branch from the FPGA version for testing:
 
 ```bash
 git clone https://github.com/CookieAL/crc16-core.git
@@ -371,9 +374,9 @@ cd crc16-core
 git switch -c verification v1.0-fpga
 ```
 
-Use a different branch name if `verification` already exists. Keep the original version tags unchanged.
+Use another branch name if `verification` already exists.
 
-### Run a portable smoke simulation
+### Run the core simulation
 
 From the repository root, with Icarus Verilog installed:
 
@@ -394,7 +397,7 @@ iverilog -g2012 -s tb_crc_fpga_demo -o /tmp/crc_fpga_demo.vvp \
 vvp /tmp/crc_fpga_demo.vvp
 ```
 
-For the complete board simulation, use `fpga/questa/sim_top.do` from the `fpga/questa/` directory in Questa with the appropriate vendor libraries. Adjust machine-specific installation paths if needed. See the FPGA implementation documentation for the two project configurations, and the ASIC implementation documentation and archived configuration for LibreLane reproduction.
+To simulate the complete FPGA design, open Questa in `fpga/questa/` and run `sim_top.do` with the required vendor libraries. Change the installation paths in the script if needed. The FPGA and ASIC implementation documents contain the project settings and results.
 
 Verify the archived board programming artifact from the repository root:
 
@@ -414,7 +417,7 @@ sha256sum -c fpga/reports/final/SHA256SUMS
 | Development environment | WSL Ubuntu and native Windows |
 | Version control | Git and GitHub |
 
-## Development milestones
+## Version history
 
 | Version | Commit | Milestone |
 |---|---|---|
@@ -422,23 +425,4 @@ sha256sum -c fpga/reports/final/SHA256SUMS
 | [`v1.0-asic`](../../tree/v1.0-asic) | `99e04fc` | SKY130 physical implementation and post-route verification |
 | [`v1.0-fpga`](../../tree/v1.0-fpga) | `b46678d` | FPGA compilation, simulation, timing and preliminary power estimation |
 
-The original RTL was checked against `v1.0-rtl` after both implementation milestones. This README documents the frozen engineering baseline; documentation updates do not change its tag or its implementation results.
-
-## Status and limitations
-
-- [x] Portable RTL design and comprehensive functional verification
-- [x] ASIC layout generation, DRC/LVS, functional GLS and multi-corner STA
-- [x] FPGA wrapper, PLL simulation, synthesis, fitting and timing analysis
-- [x] Standalone FPGA benchmark and preliminary PPA comparison
-- [ ] Independent verification and additional evidence
-- [ ] FPGA post-fit functional simulation (netlist archived)
-- [ ] Physical FPGA programming and hardware validation
-- [ ] Final academic report and presentation
-
-The ASIC has not been fabricated. Its executed DRC/LVS and timing checks passed, but 22 slew and one clock fanout violation remain. The ASIC GLS was functional, without SDF timing annotation. FPGA asynchronous and visual interfaces use documented timing exceptions; reset recovery/removal reports contain no analyzed paths. FPGA power estimates have low confidence and do not represent measured board power or established HPS consumption. No physical Fmax or power measurements have been made.
-
-## Academic context and acknowledgments
-
-Developed for the Aplikasi Sistem Digital final project, demonstrating a portable hardware core across FPGA and ASIC implementation workflows. The engineering baseline and evidence are maintained for academic verification and reproducibility. Individual contributions and AI usage should be documented in the final course report.
-
-External tools, PDKs and generated vendor IP remain subject to their respective license terms. No open-source license for this repository is asserted here. Review the applicable terms before redistributing generated artifacts or making the repository public.
+The RTL in `src/` was checked against `v1.0-rtl` after the ASIC and FPGA implementations to confirm that the original core was unchanged.
