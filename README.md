@@ -14,7 +14,7 @@
 
 [Specification](docs/specification.md) · [ASIC implementation](docs/asic_implementation.md) · [FPGA implementation](docs/fpga_implementation.md) · [Verification evidence](docs/evidence/) · [FPGA reports](fpga/reports/)
 
-> **Development status:** RTL verification, ASIC physical implementation, FPGA compilation, simulation, timing analysis and preliminary power estimation are complete. Physical FPGA testing, independent verification and final academic deliverables remain pending. The frozen engineering baseline is [`v1.0-fpga`](../../tree/v1.0-fpga).
+> **Development status:** RTL verification, ASIC physical implementation, FPGA compilation, simulation, timing analysis and preliminary power estimation are complete. The frozen engineering baseline is [`v1.0-fpga`](../../tree/v1.0-fpga).
 
 ## Project overview
 
