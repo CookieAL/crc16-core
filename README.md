@@ -10,7 +10,6 @@
 ![FPGA](https://img.shields.io/badge/FPGA-Cyclone%20V-0891b2)
 ![Baseline](https://img.shields.io/badge/Baseline-v1.0--fpga-475569)
 
-*Tugas Besar Aplikasi Sistem Digital (Apsisdig) — Theme 02 | S1 Teknik Komputer, Telkom University*
 
 [Specification](docs/specification.md) · [ASIC implementation](docs/asic_implementation.md) · [FPGA implementation](docs/fpga_implementation.md) · [Verification evidence](docs/evidence/) · [FPGA reports](fpga/reports/)
 
