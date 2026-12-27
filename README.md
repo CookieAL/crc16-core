@@ -301,6 +301,14 @@ Keep the payload switches stable before pressing Start. The busy pulse lasts abo
 
 **Use only the board demonstration SOF for programming.** The benchmark uses automatically assigned data pins that are not mapped to the board switches and displays.
 
+### Quartus design visualization
+
+The Quartus documentation includes RTL schematics, FSM encoding,
+technology mapping, register optimization, logic placement,
+routing utilization, clock distribution, and pin assignments.
+
+[View Quartus design visualization and netlist documentation](fpga/reports/netlist/README.md)
+
 ## FPGA vs. ASIC comparison
 
 We compare the standalone FPGA core with the ASIC core because both use the same RTL and interface. The FPGA demonstration is listed separately because it includes extra hardware for the board controls and displays.
