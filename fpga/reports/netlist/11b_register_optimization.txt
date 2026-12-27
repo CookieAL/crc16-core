@@ -1,0 +1,14 @@
+; Registers Removed During Synthesis                                                                                                                                                         ;
++------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+
+; Register name                                                                                  ; Reason for Removal                                                                        ;
++------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[18..23]              ; Merged with crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[17] ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[1..4,6..9,11,13..15] ; Merged with crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[10] ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[5]                   ; Merged with crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[12] ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_datapath:u_datapath|mask_reg[17]                  ; Stuck at GND due to stuck port data_in                                                    ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_controller:u_controller|state~2                   ; Lost fanout                                                                               ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_controller:u_controller|state~3                   ; Lost fanout                                                                               ;
+; crc_fpga_demo:u_demo|crc_core:u_crc_core|crc_controller:u_controller|state~4                   ; Lost fanout                                                                               ;
+; Total Number of Removed Registers = 23                                                         ;                                                                                           ;
++------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------+
+
